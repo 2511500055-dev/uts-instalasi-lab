@@ -5,8 +5,10 @@
 ### Kelompok 505http
 <p>Jeffrey Deryata [2511500007]<br>
 <ul>
-    <li></li>
-    <li></li>
+    <li>Membuat Metode Put, Delete untuk instalasi.php dan software.php
+    </li>
+    <li>Memperbaiki Metode Get pada instalasi.php</li>
+    <li>Membuat file instalasi.php</li
 </ul>
 <br>
 </p>
@@ -17,6 +19,8 @@ Tugas:<br>
     <li>Buat database (scheme.sql)</li>
     <li>Buat ERD</li>
     <li>Menyusun Readme.md</li>
+    <li>Menyusun Dokumentasi/ Screenshot</li>
+    <li>Membuat file mahasiswa.php</li>
 </ul>
 <br>
 </p>
@@ -24,17 +28,17 @@ Tugas:<br>
 <p>Monika Aldesia Plaron [2511500030]<br>
 Tugas:<br>
 <ul>
-    <li></li>
-    <li></li>
+    <li>Menambahkan metode POST di instalasi.php</li>
+    <li>Menambahkan metode POST di software.php</li>
 </ul>
 <br>
 </p>
 
-<p>Aditya Isani Wijaya [2511500055]<br>
+<p>Aditya Ihsani Wijaya [2511500055]<br>
 Tugas:<br>
 <ul>
-    <li></li>
-    <li></li>
+    <li>Membuat file config (koneksi database) dan helper (format response JSON)</li>
+    <li>Membuat metode GET di software.php (semua data, berdasarkan id, search, pagination, dan JOIN)</li>
 </ul>
 <br>
 </p>
@@ -42,7 +46,7 @@ Tugas:<br>
 
 
 ### ERD
-<img src="screenshot/erd_uts.png" alt="ERD" width="800">
+<img src="screenshot/erd.png" alt="ERD" width="800">
 
 
 
@@ -82,7 +86,7 @@ Tugas:<br>
   <tr>
     <td>mahasiswa.php</td>
     <td>GET</td>
-    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/mahasiswa.php?page=1&amp;limit=2</td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/mahasiswa.php?page=1&limit=2</td>
     <td>-</td>
     <td>{"status":true,"message":"Berhasil","data":[{"id_mahasiswa":5,"nim":"2322500077","nama_mahasiswa":"Ahza Seprian Pratama","prodi":"Sistem Informasi"},{"id_mahasiswa":4,"nim":"2511500055","nama_mahasiswa":"Aditya Ihsani Wijaya","prodi":"Teknik Informatika"}]}</td>
   </tr>
@@ -114,49 +118,136 @@ Tugas:<br>
     <td>GET</td>
     <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php</td>
     <td>-</td>
-    <td></td>
+    <td>{
+  "status": true,
+  "message": "Berhasil",
+  "data": [
+    {
+      "id_software": 5,
+      "kd_software": "VB",
+      "nama_software": "Virtual Box"
+    },
+    {
+      "id_software": 4,
+      "kd_software": "VSC",
+      "nama_software": "Visual Studio Code"
+    },
+    {
+      "id_software": 3,
+      "kd_software": "MCSOFC",
+      "nama_software": "Microsoft Office"
+    },
+    {
+      "id_software": 2,
+      "kd_software": "ADPS6",
+      "nama_software": "Adobe Photoshop CS6"
+    },
+    {
+      "id_software": 1,
+      "kd_software": "LRG6",
+      "nama_software": "Laragon 6"
+    }
+  ]
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>GET</td>
-    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id_software=1</td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id=1</td>
     <td>-</td>
-    <td></td>
+    <td>{
+  "status": true,
+  "message": "Data berhasil diambil",
+  "data": {
+    "id_software": 1,
+    "kd_software": "LRG6",
+    "nama_software": "Laragon 6"
+  }
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>GET</td>
-    <td></td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?search=laragon</td>
     <td>-</td>
-    <td></td>
+    <td>{
+  "status": true,
+  "message": "Data berhasil diambil",
+  "data": [
+    {
+      "id_software": 1,
+      "kd_software": "LRG6",
+      "nama_software": "Laragon 6"
+    }
+  ]
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>GET</td>
-    <td></td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?page=1&limit=2</td>
     <td>-</td>
-    <td></td>
+    <td>{
+  "status": true,
+  "message": "Data berhasil diambil",
+  "data": [
+    {
+      "id_software": "5",
+      "kd_software": "VB",
+      "nama_software": "Virtual Box"
+    },
+    {
+      "id_software": "4",
+      "kd_software": "VSC",
+      "nama_software": "Visual Studio Code"
+    }
+  ]
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>POST</td>
     <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php</td>
-    <td></td>
-    <td></td>
+    <td>{
+  "kd_software": "AI21",
+  "nama_software": "Adobe Illustrator 2021"
+}</td>
+    <td>{
+  "status": true,
+  "message": "Data telah berhasil tersimpan",
+  "data": {
+    "id_software": 6
+  }
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>PUT</td>
-    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id_software=1</td>
-    <td></td>
-    <td></td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id=6</td>
+    <td>{
+  "kd_software": "AI2021",
+  "nama_software": "Adobe Illustrator 2021"
+}</td>
+    <td>{
+  "status": true,
+  "message": "Data Berhasil Diperbarui",
+  "data": {
+    "id_software": 6
+  }
+}</td>
   </tr>
   <tr>
     <td>software.php</td>
     <td>DELETE</td>
-    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id_software=1</td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/software.php?id=6</td>
     <td>-</td>
-    <td></td>
+    <td>{
+  "status": true,
+  "message": "Data Berhasil Dihapus",
+  "data": {
+    "id_software": "6"
+  }
+}</td>
   </tr>
 
   <!-- INSTALASI -->
@@ -184,7 +275,7 @@ Tugas:<br>
   <tr>
     <td>instalasi.php</td>
     <td>GET</td>
-    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/instalasi.php?page=1&amp;limit=3</td>
+    <td>http://localhost/pdcs-uts/uts-instalasi-lab/api/instalasi.php?page=1&limit=3</td>
     <td>-</td>
     <td>{"status":true,"message":"Data berhasil diambil","data":[{"no_instalasi":"6","id_mahasiswa":"5","nama_mahasiswa":"Ahza Seprian Pratama","id_software":"5","nama_software":"Virtual Box","created_at":"2026-11-01 10:24:31","status":"diproses"},{"no_instalasi":"5","id_mahasiswa":"5","nama_mahasiswa":"Ahza Seprian Pratama","id_software":"3","nama_software":"Microsoft Office","created_at":"2026-11-01 02:46:57","status":"Belum diproses"},{"no_instalasi":"4","id_mahasiswa":"4","nama_mahasiswa":"Aditya Ihsani Wijaya","id_software":"4","nama_software":"Visual Studio Code","created_at":"2026-11-01 02:46:20","status":"Diproses"}]}</td>
   </tr>
