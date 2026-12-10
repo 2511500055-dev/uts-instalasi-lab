@@ -1,4 +1,5 @@
 <?php
+
 require_once "../config.php";
 require_once "../helpers/response.php";
 
@@ -6,7 +7,6 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 switch ($method) {
     case 'GET':
-        //echo "ini adalah metode GET";
 
         // GET ID
         if (isset($_GET['id'])) {
@@ -21,13 +21,10 @@ switch ($method) {
                 nama_software
                 FROM software
                 WHERE id_software = ?"
-
             );
 
             mysqli_stmt_bind_param($stmt, 'i', $id);
-
             mysqli_stmt_execute($stmt);
-
             $result = mysqli_stmt_get_result($stmt);
 
             if (!$result) {
@@ -39,7 +36,7 @@ switch ($method) {
             if (!$data) {
                 sendResponse(
                     false,
-                    "Data instalasi tidak ditemukan",
+                    "Data software tidak ditemukan",
                     null,
                     404
                 );
@@ -48,7 +45,7 @@ switch ($method) {
             sendResponse(true, "Data berhasil diambil", $data, 200);
         }
 
-        //SEARCH
+        // SEARCH
         if (isset($_GET['search'])) {
 
             $search = $_GET['search'] ?? "";
@@ -61,7 +58,7 @@ switch ($method) {
                 kd_software,
                 nama_software
                 FROM software
-                
+
                 WHERE nama_software LIKE ?
                 ORDER BY id_software DESC"
             );
@@ -77,22 +74,21 @@ switch ($method) {
             $data = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
             if (empty($data)) {
-                sendResponse(false, "Data Instalasi tidak ditemukan", null, 404);
+                sendResponse(false, "Data software tidak ditemukan", null, 404);
             }
 
             sendResponse(true, "Data berhasil diambil", $data, 200);
         }
 
-        //Page/Limit
-
+        // Page/Limit
         if (isset($_GET['page']) || isset($_GET['limit'])) {
 
             $page = isset($_GET['page'])
-                ? (int)$_GET['page']
+                ? (int) $_GET['page']
                 : 1;
 
             $limit = isset($_GET['limit'])
-                ? (int)$_GET['limit']
+                ? (int) $_GET['limit']
                 : 10;
 
             if ($page < 1) {
@@ -105,16 +101,21 @@ switch ($method) {
 
             $offset = ($page - 1) * $limit;
 
-            $query = "SELECT
+            $stmt = mysqli_prepare(
+                $koneksi,
+                "SELECT
                 id_software,
                 kd_software,
                 nama_software
                 FROM software
-                
-                ORDER BY id_software DESC
-                LIMIT $limit OFFSET $offset";
 
-            $result = mysqli_query($koneksi, $query);
+                ORDER BY id_software DESC
+                LIMIT ? OFFSET ?"
+            );
+
+            mysqli_stmt_bind_param($stmt, "ii", $limit, $offset);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
 
             if (!$result) {
                 sendResponse(
@@ -136,13 +137,28 @@ switch ($method) {
                 "Data berhasil diambil",
                 $data,
                 200
-            );;
+            );
         }
+
+            $stmt = mysqli_prepare($koneksi,"SELECT * FROM software ORDER BY id_software DESC");
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+
+
+            if (!$result)
+              sendResponse(false, "Query gagal: " . mysqli_error($koneksi), null, 500);       
+                $data = [];
+        
+            while ($row = mysqli_fetch_assoc($result)) {
+              $data[] = $row;
+        
+        }
+            sendResponse(true, "berhasil", $data, 200);
+
 
         break;
 
-      case 'POST':
-            
+    case 'POST':
 
         $input = json_decode(file_get_contents("php://input"), true);
 
@@ -153,43 +169,46 @@ switch ($method) {
         $kd_software = (string) $input['kd_software'];
         $nama = (string) $input['nama_software'];
 
- 
         $stmt = mysqli_prepare($koneksi, "INSERT INTO software (kd_software, nama_software) VALUES (?,?)");
         mysqli_stmt_bind_param($stmt, "ss", $kd_software, $nama);
 
         if (mysqli_stmt_execute($stmt)) {
             sendResponse(true, "Data telah berhasil tersimpan", ["id_software" => mysqli_insert_id($koneksi)], 201);
-        } else 
-        {
+        } else {
             sendResponse(false, "Gagal menyimpan data: " . mysqli_error($koneksi), null, 500);
         }
 
-        echo "ini adalah metode POST";
         break;
 
-     case 'PUT':
+    case 'PUT':
 
         $input = json_decode(file_get_contents("php://input"), true);
-        #cek apakah nim, nama, dan id_jurusan ada di dalam body yang dikirim
-         if (!$input || !isset($input['kd_software']) || !isset($input['nama_software'])) {
+
+        // Cek kelengkapan data
+        if (!$input || !isset($input['kd_software']) || !isset($input['nama_software'])) {
             sendResponse(false, "Data tidak lengkap", null, 400);
         }
 
-        $id =(int) ($_GET['id'] ?? 0);
+        $id = (int) ($_GET['id'] ?? 0);
 
         $kd_software = (string) $input['kd_software'];
         $nama = (string) $input['nama_software'];
 
-       
-    $cek_id = mysqli_query($koneksi, "SELECT id_software FROM software WHERE id_software = '$id' ");
-    if (mysqli_num_rows($cek_id) == 0) {
-        sendResponse(false, "ID Software tidak ditemukan", null, 404);
-    }
+        // Cek ID Software
+        $stmt = mysqli_prepare($koneksi, "SELECT id_software FROM software WHERE id_software = ?");
+        mysqli_stmt_bind_param($stmt, "i", $id);
+        mysqli_stmt_execute($stmt);
+        $cek_id = mysqli_stmt_get_result($stmt);
 
-        #Update
-        $query = "UPDATE software SET kd_software = '$kd_software', nama_software = '$nama' WHERE id_software = '$id'";
+        if (mysqli_num_rows($cek_id) == 0) {
+            sendResponse(false, "ID Software tidak ditemukan", null, 404);
+        }
 
-        if (mysqli_query($koneksi, $query)) {
+        // Update
+        $stmt = mysqli_prepare($koneksi, "UPDATE software SET kd_software = ?, nama_software = ? WHERE id_software = ?");
+        mysqli_stmt_bind_param($stmt, "ssi", $kd_software, $nama, $id);
+
+        if (mysqli_stmt_execute($stmt)) {
             sendResponse(true, "Data Berhasil Diperbarui", ["id_software" => $id], 200);
         } else {
             sendResponse(false, mysqli_error($koneksi), null, 500);
@@ -197,28 +216,33 @@ switch ($method) {
 
         break;
 
-
     case 'DELETE':
 
-        $id = $_GET['id'];
+        $id = (int) ($_GET['id'] ?? 0);
 
-        $cek_form = mysqli_query($koneksi, "SELECT id_software FROM software WHERE id_software = '$id' ");
-        if (mysqli_num_rows($cek_form) == 0)
-            sendResponse(false, "Form Instalasi tidak ditemukan", null, 404);
+        // Cek ID Software
+        $stmt = mysqli_prepare($koneksi, "SELECT id_software FROM software WHERE id_software = ?");
+        mysqli_stmt_bind_param($stmt, "i", $id);
+        mysqli_stmt_execute($stmt);
+        $cek_form = mysqli_stmt_get_result($stmt);
 
-        $query = "DELETE FROM software WHERE id_software = '$id'";
+        if (mysqli_num_rows($cek_form) == 0) {
+            sendResponse(false, "Data software tidak ditemukan", null, 404);
+        }
 
-        if (mysqli_query($koneksi, $query)) {
+        // Delete
+        $stmt = mysqli_prepare($koneksi, "DELETE FROM software WHERE id_software = ?");
+        mysqli_stmt_bind_param($stmt, "i", $id);
+
+        if (mysqli_stmt_execute($stmt)) {
             sendResponse(true, "Data Berhasil Dihapus", ["id_software" => $id], 200);
         } else {
             sendResponse(false, mysqli_error($koneksi), null, 500);
         }
+
         break;
 
     default:
         sendResponse(false, "Metode tidak diizinkan", null, 405);
         break;
-}
-
-
 }
