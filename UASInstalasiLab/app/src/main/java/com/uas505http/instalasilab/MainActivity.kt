@@ -1,12 +1,12 @@
-package com.uaspdcs.instalasilab
+package com.uas505http.instalasilab
 
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.uaspdcs.instalasilab.databinding.ActivityMainBinding
-import com.uaspdcs.instalasilab.api.ApiConfig
+import com.uas505http.instalasilab.databinding.ActivityMainBinding
+import com.uas505http.instalasilab.api.ApiConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

@@ -1,4 +1,4 @@
-package com.uaspdcs.instalasilab
+package com.uaspdcs.uasinstalasilab
 
 import org.junit.Test
 

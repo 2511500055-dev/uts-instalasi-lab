@@ -1,7 +1,7 @@
-package com.uaspdcs.instalasilab.api
-import com.uaspdcs.instalasilab.model.InstalasiPostResponse
-import com.uaspdcs.instalasilab.model.InstalasiDetailResponse
-import com.uaspdcs.instalasilab.model.InstalasiResponse
+package com.uas505http.instalasilab.api
+import com.uas505http.instalasilab.model.InstalasiPostResponse
+import com.uas505http.instalasilab.model.InstalasiDetailResponse
+import com.uas505http.instalasilab.model.InstalasiResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET

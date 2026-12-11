@@ -1,4 +1,4 @@
-package com.uaspdcs.instalasilab.api
+package com.uas505http.instalasilab.api
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

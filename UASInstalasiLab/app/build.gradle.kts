@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.uaspdcs.instalasilab"
+    namespace = "com.uas505http.instalasilab"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.a2511500007.pdcs2511500007"
+        applicationId = "com.uas505http.instalasilab"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

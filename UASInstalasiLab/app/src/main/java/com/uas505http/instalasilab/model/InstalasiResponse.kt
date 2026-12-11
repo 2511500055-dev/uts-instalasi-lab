@@ -1,7 +1,6 @@
-package com.uaspdcs.instalasilab.model
+package com.uas505http.instalasilab.model
 
 import com.google.gson.annotations.SerializedName;
-import java.sql.Date
 
 data class InstalasiResponse(
     @SerializedName("status")
