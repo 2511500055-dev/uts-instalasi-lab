@@ -27,7 +27,7 @@ data class Instalasi(
     val id_sfwr: Int,
 
     @SerializedName("created_at")
-    val date: Date,
+    val date: String,
 
     @SerializedName("status")
     val status: String
