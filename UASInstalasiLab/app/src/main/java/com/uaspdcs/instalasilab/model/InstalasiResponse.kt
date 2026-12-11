@@ -1,6 +1,7 @@
 package com.uaspdcs.instalasilab.model
 
 import com.google.gson.annotations.SerializedName;
+import java.sql.Date
 
 data class InstalasiResponse(
     @SerializedName("status")
@@ -16,17 +17,20 @@ data class InstalasiResponse(
 )
 
 data class Instalasi(
-    @SerializedName("id")
-    val id: String,
+    @SerializedName("id_instalasi")
+    val id: Int,
 
-    @SerializedName("nama_Instalasi")
-    val nama: String,
+    @SerializedName("id_mahasiswa")
+    val id_mhs: Int,
 
-    @SerializedName("nim")
-    val nim: String,
+    @SerializedName("id_software")
+    val id_sfwr: Int,
 
-    @SerializedName("prodi")
-    val jurusan: String
+    @SerializedName("created_at")
+    val date: Date,
+
+    @SerializedName("status")
+    val status: String
 
 
 )
