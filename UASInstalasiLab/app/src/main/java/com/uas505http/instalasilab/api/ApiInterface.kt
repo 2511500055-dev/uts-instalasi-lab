@@ -1,5 +1,6 @@
 package com.uas505http.instalasilab.api
-import com.uas505http.instalasilab.model.InstalasiPostResponse
+
+//import com.uas505http.instalasilab.model.InstalasiPostResponse
 import com.uas505http.instalasilab.model.InstalasiDetailResponse
 import com.uas505http.instalasilab.model.InstalasiResponse
 import retrofit2.Response
@@ -22,22 +23,22 @@ interface ApiInterface {
 
     @GET("instalasi.php")
     suspend fun getDetailInstalasi(
-        @Query("id") id: String
+        @Query("no_instalasi") id: String
     ): Response<InstalasiDetailResponse>
 
-    @POST("instalasi.php")
-    suspend fun addInstalasi(
-        @Body body: Map<String, String>
-    ): Response<InstalasiPostResponse>
-
-    @PUT("instalasi.php")
-     suspend fun updateInstalasi(
-         @Query("id") id: String,
-     @Body body: Map<String, String>
-     ): Response<InstalasiPostResponse>
-
-     @DELETE("instalasi.php")
-     suspend fun deleteInstalasi(
-         @Query("id") id: String
-     ): Response<InstalasiPostResponse>
+//    @POST("instalasi.php")
+//    suspend fun addInstalasi(
+//        @Body body: Map<String, String>
+//    ): Response<InstalasiPostResponse>
+//
+//    @PUT("instalasi.php")
+//     suspend fun updateInstalasi(
+//         @Query("id") id: String,
+//     @Body body: Map<String, String>
+//     ): Response<InstalasiPostResponse>
+//
+//     @DELETE("instalasi.php")
+//     suspend fun deleteInstalasi(
+//         @Query("id") id: String
+//     ): Response<InstalasiPostResponse>
 }
