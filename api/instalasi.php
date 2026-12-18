@@ -84,6 +84,7 @@ switch ($method) {
                 WHERE m.nama_mahasiswa LIKE ?
                     OR s.nama_software LIKE ?
                     OR f.status LIKE ?
+                    
                 ORDER BY f.no_instalasi DESC"
             );
 
@@ -188,7 +189,9 @@ switch ($method) {
                 ON f.id_mahasiswa = m.id_mahasiswa
 
             LEFT JOIN software s
-                ON f.id_software = s.id_software"
+                ON f.id_software = s.id_software
+                
+            ORDER BY created_at DESC"
         );
 
         mysqli_stmt_execute($stmt);

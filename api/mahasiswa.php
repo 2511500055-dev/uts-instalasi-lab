@@ -94,7 +94,7 @@ switch ($method) {
         }
 
         // GET all
-        $stmt = mysqli_prepare($koneksi, "SELECT * FROM mahasiswa ORDER BY created_at DESC");
+        $stmt = mysqli_prepare($koneksi, "SELECT * FROM mahasiswa ORDER BY id_mahasiswa DESC");
 
         mysqli_stmt_execute($stmt);
         $r = mysqli_stmt_get_result($stmt);
